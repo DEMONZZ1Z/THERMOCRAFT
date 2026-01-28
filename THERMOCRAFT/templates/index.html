@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ThermoCraft – Smart HVAC</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #020617, #020617, #020617);
+            font-family: "Segoe UI", sans-serif;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            padding: 25px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+        }
+
+        .inputs {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .inputs div {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        label {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+        }
+
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: black;
+            font-weight: bold;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        #energy {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 18px;
+        }
+
+        canvas {
+            background: white;
+            border-radius: 14px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>🤖 ThermoCraft – Smart Classroom HVAC</h1>
+
+    <div class="glass">
+        <div class="inputs">
+            <div>
+                <label>Outdoor Temperature (°C)</label>
+                <input id="outdoor" type="number" value="40">
+            </div>
+
+            <div>
+                <label>Occupancy (Students)</label>
+                <input id="occupancy" type="number" value="25">
+            </div>
+        </div>
+
+        <button onclick="runSim()">Run Smart Simulation</button>
+        <div id="energy"></div>
+    </div>
+
+    <div class="glass">
+        <canvas id="tempChart" height="320"></canvas>
+    </div>
+
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
